@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Access Denied | JEO Technology</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-black: #0B0B0B;
+            --color-surface: #111111;
+            --color-elevated: #1A1A1A;
+            --color-text-primary: #FFFFFF;
+            --color-text-secondary: #A1A1AA;
+            --color-text-muted: #71717A;
+            --color-accent: #3B82F6;
+            --color-accent-hover: #2563EB;
+            --color-error: #EF4444;
+            --font-stack: 'Inter', system-ui, -apple-system, sans-serif;
+            --radius-card: 16px;
+            --radius-button: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-black);
+            color: var(--color-text-primary);
+            font-family: var(--font-stack);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 24px;
+            overflow: hidden;
+        }
+
+        /* Subtle animated background */
+        .bg-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, rgba(11, 11, 11, 0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .card {
+            background-color: var(--color-surface);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-card);
+            padding: 48px;
+            max-width: 480px;
+            width: 100%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            background: rgba(239, 68, 68, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            color: var(--color-error);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-error);
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        p.description {
+            color: var(--color-text-secondary);
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .diagnostics {
+            background-color: var(--color-elevated);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 32px;
+            text-align: left;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+            font-size: 14px;
+        }
+
+        .diag-row:last-child {
+            border-bottom: none;
+        }
+
+        .diag-label {
+            color: var(--color-text-muted);
+        }
+
+        .diag-value {
+            color: var(--color-text-secondary);
+            font-family: monospace;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 24px;
+            border-radius: var(--radius-button);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-text-secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .footer {
+            margin-top: 32px;
+            font-size: 12px;
+            color: var(--color-text-muted);
+        }
+
+        /* Logo positioning */
+        .logo {
+            margin-bottom: 40px;
+            height: 24px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-glow"></div>
+    
+    <div class="card">
+        <!-- Logo placeholder -->
+        <div class="logo">
+            <svg width="120" height="24" viewBox="0 0 120 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <text x="0" y="20" fill="white" font-family="Inter" font-weight="700" font-size="20">JEO</text>
+                <text x="45" y="20" fill="#3B82F6" font-family="Inter" font-weight="400" font-size="20">TECH</text>
+            </svg>
+        </div>
+
+        <div class="icon-wrapper">
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+
+        <div class="status-badge">Restricted Access</div>
+        <h1>Security Blocked</h1>
+        <p class="description">Your request was intercepted by JEO Technology security policies. This may be due to regional restrictions or suspicious activity.</p>
+
+        <div class="diagnostics">
+            <div class="diag-row">
+                <span class="diag-label">IP Address</span>
+                <span class="diag-value">${ip}</span>
+            </div>
+            <div class="diag-row">
+                <span class="diag-label">Ray ID</span>
+                <span class="diag-value">${rayId}</span>
+            </div>
+            <div class="diag-row">
+                <span class="diag-label">Location</span>
+                <span class="diag-value">${country}</span>
+            </div>
+            <div class="diag-row">
+                <span class="diag-label">Node</span>
+                <span class="diag-value">${colo}</span>
+            </div>
+        </div>
+
+        <div class="actions">
+            <a href="mailto:support@jeotechnology.dev?subject=Access%20Denied%20-%20${rayId}" class="btn btn-primary">Contact Operations</a>
+            <a href="https://jeotechnology.dev" class="btn btn-secondary">System Status</a>
+        </div>
+
+        <div class="footer">
+            &copy; 2026 JEO Technology. Secure Infrastructure Division.
+        </div>
+    </div>
+</body>
+</html>

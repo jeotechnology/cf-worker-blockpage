@@ -1,0 +1,14 @@
+node_modules/
+.wrangler/
+.dev.vars
+dist/
+dist-*-types/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+tsc_output.txt
+tsc_output_v2.txt
+wrangler-deploy.log
+wrangler.log
+worker-configuration.d.ts

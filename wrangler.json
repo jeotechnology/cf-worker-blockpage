@@ -1,0 +1,24 @@
+{
+  "name": "cf-worker-blockpage",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-09-23",
+  "observability": {
+    "enabled": true
+  },
+  "routes": [
+    {
+      "pattern": "firewall.jeotechnology.dev",
+      "custom_domain": true
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "IDENTITY_SESSION_STORE",
+      "id": "7735b8540cda487e8183b98012c356cd"
+    }
+  ],
+  "vars": {
+    "ORGANIZATION_NAME": "jeotechnology",
+    "ADMIN_IP": ""
+  }
+}
