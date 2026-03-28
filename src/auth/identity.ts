@@ -156,12 +156,17 @@ async function verifyJwtLocally(token: string, orgName: string, aud: string): Pr
   if (payload.exp && payload.exp < now) throw new Error("Token expired");
   if (payload.nbf && payload.nbf > now) throw new Error("Token not yet valid");
   
-  // Audience and Issuer
+  // 2. Validate Org Name to prevent SSRF (alphanumeric and dashes only)
+  if (!/^[a-z0-9-]+$/i.test(orgName)) {
+    throw new Error("Invalid Organization Name provided");
+  }
+
+  // 3. Audience and Issuer
   if (payload.aud !== aud) throw new Error(`Audience mismatch: expected ${aud}, got ${payload.aud}`);
   const expectedIss = `https://${orgName}.cloudflareaccess.com`;
   if (payload.iss !== expectedIss) throw new Error(`Issuer mismatch: expected ${expectedIss}, got ${payload.iss}`);
 
-  // Signature verification
+  // 4. Signature verification
   const jwksUrl = `https://${orgName}.cloudflareaccess.com/cdn-cgi/access/certs`;
   const jwksResponse = await fetch(jwksUrl);
   if (!jwksResponse.ok) throw new Error("Failed to fetch JWKS");

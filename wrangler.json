@@ -20,5 +20,9 @@
   "vars": {
     "ORGANIZATION_NAME": "jeotechnology",
     "ADMIN_IP": ""
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
   }
 }
