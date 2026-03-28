@@ -189,25 +189,14 @@ const JEO_CSS = `
   --color-apple-blue-hover: #0077ed;
   --color-apple-button-bg: #1d1d1f;
   --color-apple-button-text: #ffffff;
+  --color-apple-card-bg: #ffffff;
+  --color-apple-input-bg: #f5f5f7;
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --color-apple-bg-rgb: 255, 255, 255;
 }
 
-.dark {
-  --color-apple-bg: #000000;
-  --color-apple-surface: #1c1c1e;
-  --color-apple-text: #f5f5f7;
-  --color-apple-text-muted: #86868b;
-  --color-apple-border: #38383a;
-  --color-apple-blue: #0071e3;
-  --color-apple-blue-hover: #409cff;
-  --color-apple-button-bg: #f5f5f7;
-  --color-apple-button-text: #000000;
-  --color-apple-bg-rgb: 0, 0, 0;
-}
-
-@media (prefers-color-scheme: dark) {
+.dark, @media (prefers-color-scheme: dark) {
   :root {
     --color-apple-bg: #000000;
     --color-apple-surface: #1c1c1e;
@@ -216,9 +205,12 @@ const JEO_CSS = `
     --color-apple-border: #38383a;
     --color-apple-blue: #0071e3;
     --color-apple-blue-hover: #409cff;
+    --color-apple-bg-rgb: 0, 0, 0;
+
     --color-apple-button-bg: #f5f5f7;
     --color-apple-button-text: #000000;
-    --color-apple-bg-rgb: 0, 0, 0;
+    --color-apple-card-bg: #1c1c1e;
+    --color-apple-input-bg: #2c2c2e;
   }
 }
 
@@ -229,57 +221,119 @@ body {
   color: var(--color-apple-text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
   letter-spacing: -0.01em;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-h1, h2, h3, h4 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   letter-spacing: -0.02em;
 }
 
-/* JEO Authentic Header */
-.jeo-header {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 50; width: 100%; height: 80px;
-  background-color: rgba(var(--color-apple-bg-rgb), 0.72);
+/* Utilities */
+.apple-glass {
+  background-color: rgba(var(--color-apple-bg-rgb, 255, 255, 255), 0.72);
   backdrop-filter: saturate(180%) blur(20px);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid rgba(var(--color-apple-border-rgb, 210, 210, 215), 0.5);
-  display: flex; align-items: center;
+  transition: background-color 0.3s ease;
+  border-bottom: 1px solid var(--color-apple-border);
 }
 
-.jeo-nav-container {
-  max-width: 1200px; margin: 0 auto; width: 100%; px: 24px;
-  display: flex; align-items: center; justify-content: space-between;
+.apple-shadow {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
 }
 
-.jeo-logo { height: 48px; width: auto; transition: transform 0.5s ease; }
-.jeo-logo:hover { transform: scale(1.05); }
-
-.jeo-desktop-nav { display: flex; align-items: center; gap: 28px; }
-.jeo-nav-link { 
-  font-size: 12px; font-weight: 500; tracking-wide; text-decoration: none;
-  color: var(--color-apple-text-muted); transition: color 0.2s ease;
-}
-.jeo-nav-link:hover { color: var(--color-apple-text); }
-
-.jeo-btn-message {
-  px: 16px; py: 6px; font-size: 12px; font-weight: 600; border-radius: 980px;
-  background: var(--color-apple-button-bg); color: var(--color-apple-button-text);
-  text-decoration: none; margin-left: 8px; transition: opacity 0.2s ease;
+.apple-shadow-lg {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
 }
 
-/* Main Content Area */
+.apple-shadow-2xl {
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.2), 0 30px 60px -30px rgba(0, 0, 0, 0.25);
+}
+
+.apple-button-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-apple-button-bg);
+  color: var(--color-apple-button-text);
+  padding: 0.8rem 1.6rem;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0, 1);
+  cursor: pointer;
+  border: none;
+  user-select: none;
+  text-decoration: none;
+}
+
+.apple-button-primary:hover {
+  opacity: 0.9;
+  transform: scale(1.01);
+}
+
+.apple-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--color-apple-surface);
+  color: var(--color-apple-text);
+  padding: 0.8rem 1.6rem;
+  border-radius: 980px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0, 1);
+  cursor: pointer;
+  border: 1px solid var(--color-apple-border);
+  user-select: none;
+  text-decoration: none;
+}
+
+.apple-input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 14px;
+  border: 1px solid var(--color-apple-border);
+  background-color: var(--color-apple-bg);
+  color: var(--color-apple-text);
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Layout - Shield Specific (Block Page) */
 .shield-container {
-  min-height: 100vh; pt: 120px; pb: 80px; px: 24px;
-  display: flex; flex-direction: column; align-items: center;
+  padding-top: 140px;
+  padding-bottom: 60px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
 }
 
 .shield-card {
-  max-width: 1000px; width: 100%;
-  background: var(--color-apple-surface);
-  border-radius: 32px; border: 1px solid var(--color-apple-border);
-  padding: 48px; margin-bottom: 40px;
+  width: 100%;
+  background: var(--color-apple-card-bg);
+  border-radius: 32px;
+  border: 1px solid var(--color-apple-border);
+  padding: 48px;
+  margin-bottom: 40px;
   animation: slideUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -289,27 +343,43 @@ h1, h2, h3, h4 {
 }
 
 .status-badge {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 16px; border-radius: 980px; font-size: 13px; font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 24px;
+  display: inline-flex;
+  padding: 8px 16px;
+  border-radius: 980px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 24px;
 }
 .status-error { background: rgba(255, 59, 48, 0.1); color: #ff3b30; }
 .status-info { background: rgba(0, 113, 227, 0.1); color: var(--color-apple-blue); }
 
-h1.hero-title { font-size: 40px; font-weight: 800; margin-bottom: 16px; }
-p.hero-desc { font-size: 20px; color: var(--color-apple-text-muted); max-width: 600px; margin-bottom: 40px; }
+h1.hero-title { font-size: 40px; font-weight: 800; margin-bottom: 16px; line-height: 1.1; }
+p.hero-desc { font-size: 19px; color: var(--color-apple-text-muted); max-width: 600px; margin-bottom: 40px; line-height: 1.5; font-weight: 500; }
 
-/* Support-style Results Panel */
+/* Dashboard Panel */
 .results-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
 }
 
-.card-dark {
-  background: var(--color-apple-text); color: white; border-radius: 24px; padding: 28px;
-  position: relative; overflow: hidden; box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+.stats-card-dark {
+  background: var(--color-apple-text);
+  color: white;
+  border-radius: 24px;
+  padding: 28px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
 }
-.card-light {
-  background: white; border: 1px solid var(--color-apple-border); border-radius: 24px; padding: 28px;
+
+.stats-card-light {
+  background: white;
+  border: 1px solid var(--color-apple-border);
+  border-radius: 24px;
+  padding: 28px;
 }
 
 .card-title { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; margin-bottom: 24px; }
@@ -322,38 +392,74 @@ p.hero-desc { font-size: 20px; color: var(--color-apple-text-muted); max-width: 
 .diag-key { font-size: 14px; color: rgba(255,255,255,0.6); font-weight: 500; }
 .diag-status { font-size: 14px; font-weight: 700; }
 .status-ok { color: #4ade80; }
-.status-warn { color: #facc15; }
 
-/* Modal Styling */
+@media (max-width: 768px) {
+  .results-grid { grid-template-columns: 1fr; }
+  .shield-card { padding: 32px; }
+  h1.hero-title { font-size: 32px; }
+}
+
+/* Header Styles */
+.jeo-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; width: 100%;
+}
+.jeo-nav-container {
+  max-width: 1200px; margin: 0 auto; padding: 0 24px; height: 96px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.jeo-logo { height: 80px; width: auto; transition: transform 0.5s ease; cursor: pointer; }
+.jeo-logo:hover { transform: scale(1.05); }
+
+.desktop-nav { display: flex; align-items: center; gap: 28px; }
+.nav-link { 
+  font-size: 12px; font-weight: 500; text-decoration: none; 
+  color: var(--color-apple-text-muted); transition: color 0.2s ease;
+  letter-spacing: 0.05em; text-transform: none;
+}
+.nav-link:hover { color: var(--color-apple-text); }
+
+.btn-message {
+  padding: 8px 18px; font-size: 12px; font-weight: 600; border-radius: 980px;
+  background: var(--color-apple-button-bg); color: var(--color-apple-button-text);
+  text-decoration: none; margin-left: 8px; transition: all 0.2s ease;
+  display: inline-flex; align-items: center; border: none; cursor: pointer;
+}
+.btn-message:hover { transform: scale(1.05); opacity: 0.9; }
+
+/* Footer Styles */
+.jeo-footer {
+  width: 100%; background: var(--color-apple-bg); border-top: 1px solid var(--color-apple-border);
+  padding: 80px 24px 60px; mt: auto;
+}
+.footer-grid {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px;
+}
+.footer-col { display: flex; flex-direction: column; gap: 24px; }
+.footer-logo { height: 36px; width: auto; opacity: 0.9; }
+.footer-text { font-size: 14px; color: var(--color-apple-text-muted); line-height: 1.6; font-weight: 500; }
+.footer-title { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; margin-bottom: 16px; color: var(--color-apple-text); opacity: 0.8; }
+.footer-link-list { display: flex; flex-direction: column; gap: 16px; }
+.footer-link-item {
+  font-size: 14px; color: var(--color-apple-text-muted); text-decoration: none;
+  font-weight: 600; display: flex; align-items: center; gap: 10px; transition: color 0.2s ease;
+}
+.footer-link-item:hover { color: var(--color-apple-blue); }
+.flag-icon { height: 18px; width: auto; border-radius: 3px; }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr; gap: 48px; }
+}
+
+/* Modal */
 .modal-overlay {
-  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-  background: rgba(0,0,0,0.4); backdrop-filter: blur(8px);
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(8px);
   display: none; align-items: center; justify-content: center; z-index: 1000; padding: 24px;
 }
-.modal-content {
+.modal-container {
   background: var(--color-apple-bg); border: 1px solid var(--color-apple-border);
   border-radius: 32px; padding: 40px; width: 100%; max-width: 480px;
   box-shadow: 0 40px 100px -20px rgba(0,0,0,0.25);
 }
-
-/* JEO Footer */
-.jeo-footer {
-  width: 100%; background: var(--color-apple-bg); border-top: 1px solid var(--color-apple-border);
-  padding: 80px 24px 48px;
-}
-.footer-container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 64px; }
-.footer-title { font-size: 11px; font-weight: 800; text-transform: uppercase; tracking: 0.2em; margin-bottom: 24px; opacity: 0.8; }
-.footer-text { font-size: 14px; color: var(--color-apple-text-muted); line-height: 1.6; }
-.footer-link { font-size: 14px; color: var(--color-apple-text-muted); text-decoration: none; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-.footer-link:hover { color: var(--color-apple-blue); }
-
-@media (max-width: 768px) {
-  .results-grid, .footer-container { grid-template-columns: 1fr; gap: 32px; }
-  h1.hero-title { font-size: 32px; }
-  .shield-card { padding: 32px; }
-}
-`;
-`;
 `;
 
 /**
@@ -381,7 +487,7 @@ function getAuthRequiredResponse(): Response {
             <div class="status-badge status-info">Identity Required</div>
             <h1 class="hero-title">Authenticate</h1>
             <p class="hero-desc">To access JEO Technology resources, you must verify your identity via Cloudflare Access.</p>
-            <a href="?authenticate=true" class="jeo-btn-message" style="display:inline-block; margin:0; padding:14px 40px; font-size:16px;">Sign In with Access</a>
+            <a href="?authenticate=true" class="apple-button-primary" style="padding:14px 40px; font-size:16px;">Sign In with Access</a>
         </div>
     </main>
 </body>
@@ -416,17 +522,18 @@ async function getBlockPageResponse(request: Request, auth: AuthContext): Promis
     <style>${JEO_CSS}</style>
 </head>
 <body>
-    <header class="jeo-header">
+    <header class="jeo-header apple-glass">
         <div class="jeo-nav-container">
             <a href="https://jeotechnology.com.au">
                 <img src="/assets/logo-main.png" alt="JEO Technology" class="jeo-logo">
             </a>
-            <nav class="jeo-desktop-nav">
-                <a href="https://jeotechnology.com.au/#services" class="jeo-nav-link">Services</a>
-                <a href="https://jeotechnology.com.au/#approach" class="jeo-nav-link">Approach</a>
-                <a href="https://jeotechnology.com.au/support" class="jeo-nav-link">Support</a>
-                <a href="https://jeotechnology.com.au/#contact" class="jeo-nav-link">Contact</a>
-                <a href="https://jeotechnology.com.au/#contact" class="jeo-btn-message">Send a Message</a>
+            <nav class="desktop-nav">
+                <a href="https://jeotechnology.com.au/#services" class="nav-link">Services</a>
+                <a href="https://jeotechnology.com.au/#approach" class="nav-link">Approach</a>
+                <a href="https://jeotechnology.com.au/#differentiation" class="nav-link">Differentiation</a>
+                <a href="https://jeotechnology.com.au/support" class="nav-link">Support</a>
+                <a href="https://jeotechnology.com.au/#contact" class="nav-link">Contact</a>
+                <a href="https://jeotechnology.com.au/#contact" class="btn-message">Send a Message</a>
             </nav>
         </div>
     </header>
@@ -446,7 +553,7 @@ async function getBlockPageResponse(request: Request, auth: AuthContext): Promis
 
             ${isManaged ? `
                 <div class="results-grid">
-                    <div class="card-dark">
+                    <div class="stats-card-dark apple-shadow-2xl">
                         <div class="card-title">Security Diagnostics</div>
                         <div class="diag-item">
                             <span class="diag-key">Policy Name</span>
@@ -465,12 +572,12 @@ async function getBlockPageResponse(request: Request, auth: AuthContext): Promis
                             <span class="diag-status">${safeCountry}</span>
                         </div>
                     </div>
-                    <div class="card-light" style="display:flex; flex-direction:column; justify-content:center;">
+                    <div class="stats-card-light apple-shadow-lg" style="display:flex; flex-direction:column; justify-content:center;">
                         <h4 style="margin-bottom:12px;">Need Access?</h4>
                         <p style="font-size:14px; color:var(--color-apple-text-muted); margin-bottom:24px;">
                             If your role requires access to this system, you can submit a request directly to the JEO security team.
                         </p>
-                        <button onclick="openModal()" class="jeo-btn-message" style="margin:0; width:100%; padding:14px; font-size:14px; cursor:pointer; text-align:center;">
+                        <button onclick="openModal()" class="apple-button-primary" style="margin:0; width:100%; padding:14px; font-size:14px; cursor:pointer; text-align:center;">
                             Request Access
                         </button>
                     </div>
@@ -485,30 +592,57 @@ async function getBlockPageResponse(request: Request, auth: AuthContext): Promis
     </main>
 
     <footer class="jeo-footer">
-        <div class="footer-container">
-            <div>
-                <img src="/assets/logo-main.png" alt="JEO" style="height:32px; margin-bottom:24px; opacity:0.8;">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <img src="/assets/logo-main.png" alt="JEO" class="footer-logo">
                 <p class="footer-text">
                     Technology for Business. Not Just IT.<br>
                     Strategic, human-centred leadership across AI, cloud, and cybersecurity.
                 </p>
+                <div class="footer-text" style="font-size: 13px; opacity: 0.7;">
+                    © ${currentYear} JEO Technology. All rights reserved.
+                </div>
             </div>
-            <div>
+            <div class="footer-col">
                 <div class="footer-title">Our Commitments</div>
-                <div class="footer-link"><img src="/assets/au-flag.png" alt="AU" style="height:14px;"> Independently Australian Owned</div>
-                <div class="footer-link"><img src="/assets/pride-flag.png" alt="Pride" style="height:14px;"> Diversity & Inclusion</div>
+                <div class="footer-link-list">
+                    <div class="footer-link-item">
+                        <img src="/assets/au-flag.png" alt="AU" class="flag-icon"> 
+                        Independently Australian Owned
+                    </div>
+                    <div class="footer-link-item">
+                        <img src="/assets/pride-flag.png" alt="Pride" class="flag-icon"> 
+                        Diversity & Inclusion
+                    </div>
+                    <a href="https://jeotechnology.com.au/policies/ethical-technology" class="footer-link-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                        Ethical Technology
+                    </a>
+                </div>
             </div>
-            <div>
-                <div class="footer-title">Get in Touch</div>
-                <a href="mailto:support@jeotechnology.com.au" class="footer-link">support@jeotechnology.com.au</a>
-                <div class="footer-text">© ${currentYear} JEO Technology. All rights reserved.</div>
+            <div class="footer-col">
+                <div class="footer-title">Security Guidance</div>
+                <div style="display: flex; align-items: center; gap: 24px;">
+                    <a href="https://www.cyber.gov.au/" target="_blank">
+                        <img src="/assets/acsc-logo.png" alt="ACSC" style="height: 48px; opacity: 0.8;">
+                    </a>
+                    <a href="https://app.aikido.dev/" target="_blank">
+                        <img src="https://app.aikido.dev/assets/badges/full-light-theme.svg" alt="Aikido" style="height: 36px;">
+                    </a>
+                </div>
+                <div class="footer-link-list" style="margin-top: 12px;">
+                    <a href="mailto:support@jeotechnology.com.au" class="footer-link-item">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        support@jeotechnology.com.au
+                    </a>
+                </div>
             </div>
         </div>
     </footer>
 
     ${isManaged ? `
     <div id="modal" class="modal-overlay">
-        <div class="modal-content">
+        <div class="modal-container apple-shadow-2xl">
             <h2 class="hero-title" style="font-size:24px; margin-bottom:24px;">Request Access</h2>
             <div style="margin-bottom:20px;">
                 <label style="font-size:12px; font-weight:700; color:var(--color-apple-text-muted); text-transform:uppercase; display:block; margin-bottom:8px;">JEO Identity</label>
@@ -518,15 +652,15 @@ async function getBlockPageResponse(request: Request, auth: AuthContext): Promis
             </div>
             <div style="margin-bottom:20px;">
                 <label style="font-size:12px; font-weight:700; color:var(--color-apple-text-muted); text-transform:uppercase; display:block; margin-bottom:8px;">Contact Number (AU Mobile)</label>
-                <input type="text" id="mobile" style="width:100%; padding:12px; border-radius:12px; border:1px solid var(--color-apple-border); background:var(--color-apple-surface); outline:none;" placeholder="0400 000 000" />
+                <input type="text" id="mobile" class="apple-input" placeholder="0400 000 000" />
             </div>
             <div style="margin-bottom:32px;">
                 <label style="font-size:12px; font-weight:700; color:var(--color-apple-text-muted); text-transform:uppercase; display:block; margin-bottom:8px;">Reason for Access</label>
-                <textarea id="comment" style="width:100%; height:100px; padding:12px; border-radius:12px; border:1px solid var(--color-apple-border); background:var(--color-apple-surface); outline:none; resize:none;" placeholder="Explain why you need access to this system..."></textarea>
+                <textarea id="comment" class="apple-input" style="height:100px; resize:none;" placeholder="Explain why you need access to this system..."></textarea>
             </div>
             <div style="display:flex; gap:12px;">
-                <button onclick="closeModal()" style="flex:1; padding:12px; border-radius:980px; border:none; background:var(--color-apple-surface); font-weight:600; cursor:pointer;">Cancel</button>
-                <button id="sendBtn" onclick="submitRequest()" style="flex:2; padding:12px; border-radius:980px; border:none; background:var(--color-apple-text); color:var(--color-apple-bg); font-weight:600; cursor:pointer;">Send Request</button>
+                <button onclick="closeModal()" class="apple-button-secondary" style="flex:1;">Cancel</button>
+                <button id="sendBtn" onclick="submitRequest()" class="apple-button-primary" style="flex:2;">Send Request</button>
             </div>
             <div id="statusMsg" style="margin-top:20px; font-size:13px; text-align:center; display:none;"></div>
         </div>
